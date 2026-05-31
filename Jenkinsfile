@@ -17,6 +17,8 @@ pipeline {
             steps {
                 script {
                     clean_ws()
+                    sh 'docker system prune -a -f'
+                    sh 'docker builder prune -a -f'
                 }
             }
         }
