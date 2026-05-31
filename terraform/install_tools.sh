@@ -1,8 +1,11 @@
 #!/bin/bash
 
+# Set apt to wait for locks rather than failing (handles unattended-upgrades on boot)
+echo 'DPkg::Lock::Timeout "600";' | sudo tee /etc/apt/apt.conf.d/99timeout
+
 # Update system and install core packages
 sudo apt update
-sudo apt install -y fontconfig openjdk-17-jre 
+sudo apt install -y fontconfig openjdk-21-jre 
 
 # Jenkins installation
 sudo wget -O /usr/share/keyrings/jenkins-keyring.asc \
