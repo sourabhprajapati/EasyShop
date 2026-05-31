@@ -17,8 +17,12 @@ pipeline {
             steps {
                 script {
                     clean_ws()
-                    sh 'docker system prune -a -f'
-                    sh 'docker builder prune -a -f'
+                    sh 'df -h || true'
+                    sh 'du -sh .. || true'
+                    sh 'rm -rf /tmp/* || true'
+                    sh 'docker system prune -a --volumes -f || true'
+                    sh 'docker builder prune -a -f || true'
+                    sh 'df -h || true'
                 }
             }
         }
