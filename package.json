@@ -19,7 +19,7 @@
     "@radix-ui/react-slot": "^1.0.2",
     "@radix-ui/react-toast": "^1.1.5",
     "@reduxjs/toolkit": "^2.2.1",
-    "axios": "^1.6.7",
+    "axios": "^1.16.0",
     "bcryptjs": "^2.4.3",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",
@@ -27,11 +27,11 @@
     "embla-carousel-react": "^8.0.0-rc23",
     "framer-motion": "^11.0.5",
     "jose": "^5.9.6",
-    "jsonwebtoken": "^9.0.2",
+    "jsonwebtoken": "^9.0.3",
     "lucide-react": "^0.334.0",
-    "mongoose": "^8.1.1",
-    "next": "14.1.0",
-    "next-auth": "^4.24.5",
+    "mongoose": "^8.22.1",
+    "next": "14.2.35",
+    "next-auth": "^4.24.14",
     "next-themes": "^0.2.1",
     "react": "^18",
     "react-dom": "^18",
@@ -55,9 +55,21 @@
     "@types/react-redux": "^7.1.33",
     "autoprefixer": "^10.0.1",
     "eslint": "^8",
-    "eslint-config-next": "14.1.0",
-    "postcss": "^8",
+    "eslint-config-next": "14.2.35",
+    "postcss": "^8.5.10",
     "tailwindcss": "^3.3.0",
     "typescript": "^5"
+  },
+  "overrides": {
+    "follow-redirects": "^1.16.0",
+    "form-data": "^4.0.4",
+    "brace-expansion": "^2.0.3",
+    "minimatch": "^9.0.7",
+    "diff": "^4.0.4",
+    "glob": "^10.5.0",
+    "uuid": "^11.1.1",
+    "next": {
+      "postcss": "^8.5.10"
+    }
   }
 }
