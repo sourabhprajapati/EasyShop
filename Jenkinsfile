@@ -19,6 +19,16 @@ pipeline {
                     clean_ws()
                     sh 'df -h || true'
                     sh 'du -sh .. || true'
+                    sh '''
+                    parent_dir=$(realpath ..)
+                    if echo "$parent_dir" | grep -q "workspace"; then
+                        echo "Reclaiming space by deleting other stale workspaces in $parent_dir..."
+                        current_dir=$(basename "$(pwd)")
+                        find .. -maxdepth 1 -mindepth 1 -type d ! -name "$current_dir" -exec rm -rf {} + || true
+                    else
+                        echo "Parent directory ($parent_dir) is not a standard workspace directory. Skipping directory cleanup."
+                    fi
+                    '''
                     sh 'rm -rf /tmp/* || true'
                     sh 'docker system prune -a --volumes -f || true'
                     sh 'docker builder prune -a -f || true'
